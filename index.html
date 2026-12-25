@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>medsnap</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">Rx</div>
+        <div>
+            <h1>med<span>snap</span></h1>
+            <small>MAKE LEARING EASY</small>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <span class="live-status"><i></i> LIVE DATABASE</span>
+        <button class="profile-button" id="profileButton">👤 Account</button>
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+
+    <div class="dropdown hidden" id="dropdown">
+        <button data-action="profile">👤 Profile</button>
+        <button data-action="login">🔐 Login / Sign up</button>
+        <button data-action="settings">⚙ Settings</button>
+        <button data-action="history">🕘 History</button>
+        <button data-action="archived">📦 Archived</button>
+        <button data-action="marked">⭐ Marked medicines</button>
+        <button data-action="logout">↪ Logout</button>
+    </div>
+</header>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="side-label">MAIN MENU</div>
+
+        <button class="nav-item active" data-page="home">
+            <span>⌂</span> Drug Search
+        </button>
+
+        <button class="nav-item" data-page="quiz">
+            <span>🧠</span> Quiz
+            <span class="new-badge">NEW</span>
+        </button>
+
+        <div class="side-divider"></div>
+
+        <div class="side-label">MY LIBRARY</div>
+
+        <button class="nav-item" data-page="history">
+            <span>◷</span> History
+        </button>
+
+        <button class="nav-item" data-page="marked">
+            <span>☆</span> Marked
+        </button>
+
+        <button class="nav-item" data-page="archived">
+            <span>▣</span> Archived
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-card">
+                <div class="sidebar-rx">Rx</div>
+                <strong>Study smarter!</strong>
+                <p>Improve your pharmacology knowledge every day.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+
+        <section id="homePage" class="page">
+
+            <section class="hero">
+                <div class="hero-tag">✦ YOUR DIGITAL PHARMACOLOGY LIBRARY</div>
+                <h2>Explore Drugs.<br><span>Learn Smarter.</span></h2>
+                <p>Search medicines and discover essential pharmacological information.</p>
+
+                <div class="search-container">
+                    <span>⌕</span>
+                    <input id="drugInput" type="text"
+                    placeholder="Search drug name (e.g. Metformin)">
+                    <button id="searchBtn">SEARCH ↗</button>
+                </div>
+
+                <div class="suggestions">
+                    Try: Paracetamol · Amoxicillin · Metformin · Aspirin
+                </div>
+            </section>
+
+            <section id="loading" class="loading hidden">
+                <div class="loader"></div>
+                <p>Searching drug databases...</p>
+            </section>
+
+            <div id="error" class="error hidden"></div>
+
+            <section id="results" class="hidden">
+
+                <div class="profile-header">
+                    <div>
+                        <span class="eyebrow">DRUG INFORMATION PROFILE</span>
+                        <h2 id="drugName">Drug Name</h2>
+                        <p id="drugSubtitle">Drug classification</p>
+                    </div>
+                    <div class="result-actions">
+                        <button id="markDrug">☆ Mark</button>
+                        <button id="archiveDrug">▣ Archive</button>
+                    </div>
+                </div>
+
+                <div class="drug-visual">
+                    <div>
+                        <span class="eyebrow">MOLECULAR REFERENCE</span>
+                        <h3 id="visualName">Drug Structure</h3>
+                        <p>Chemical structure reference from PubChem.</p>
+                    </div>
+                    <div class="structure-frame">
+                        <img id="chemicalImage" alt="Chemical structure">
+                        <span id="imageFallback">Structure unavailable</span>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <span>PHARMACOLOGICAL PROFILE</span>
+                    <h2>Drug Essentials</h2>
+                </div>
+
+                <div class="info-grid">
+                    <article class="info-card">
+                        <h3>01. Drug Overview</h3>
+                        <div id="overview" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>02. Drug Class</h3>
+                        <div id="drugClass" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>03. Uses</h3>
+                        <div id="uses" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>05. Normal Dosage</h3>
+                        <div id="dosage" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>06. Route of Administration</h3>
+                        <div id="routes" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>07. Side Effects (ADRs)</h3>
+                        <div id="adrs" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>08. Contraindications</h3>
+                        <div id="contra" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>09. Precautions & Warnings</h3>
+                        <div id="precautions" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>10. Drug Interactions</h3>
+                        <div id="interactions" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>11. Pregnancy & Breastfeeding</h3>
+                        <div id="pregnancy" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>12. Overdose Management</h3>
+                        <div id="overdose" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>13. Brand Names</h3>
+                        <div id="brands" class="brand-list"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>14. Storage Conditions</h3>
+                        <div id="storage" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>15. Patient Counselling</h3>
+                        <div id="counselling" class="content"></div>
+                    </article>
+                    <article class="info-card">
+                        <h3>16. Monitoring Parameters</h3>
+                        <div id="monitoring" class="content"></div>
+                    </article>
+                </div>
+
+                <section class="mechanism-section">
+                    <div class="section-heading">
+                        <span>04. PHARMACOLOGICAL ACTION</span>
+                        <h2>Mechanism of Action</h2>
+                    </div>
+
+                    <div class="mechanism-layout">
+                        <div class="mechanism-visual">
+                            <div class="target-circle">Rx</div>
+                            <div class="target-caption">DRUG INTERACTION</div>
+                        </div>
+                        <div class="mechanism-content">
+                            <div id="moaDescription"></div>
+                            <div id="moaFlow" class="moa-flow"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="references-section">
+                    <div class="section-heading">
+                        <span>17. SCIENTIFIC SOURCES</span>
+                        <h2>References</h2>
+                    </div>
+                    <div id="references" class="reference-list"></div>
+                </section>
+
+                <div class="disclaimer">
+                    <strong>⚕ EDUCATIONAL DISCLAIMER</strong>
+                    <p>For educational purposes only. Verify all clinical decisions and doses using current official product information and professional guidance.</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- QUIZ PAGE -->
+
+        <section id="quizPage" class="page hidden">
+            <div class="page-heading">
+                <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                <h2>Pharmacology <span>Quiz.</span></h2>
+                <p>Challenge yourself with random drug and therapeutics questions.</p>
+            </div>
+
+            <div id="quizStart" class="quiz-start card">
+                <div class="quiz-icon">🧠</div>
+                <h2>Ready to test your knowledge?</h2>
+                <p>Random questions covering pharmacology, therapeutics, drug classes, MOA, ADRs and general pharmacy.</p>
+
+                <div class="quiz-features">
+                    <span>✓ 10 Random Questions</span>
+                    <span>✓ Multiple Choice</span>
+                    <span>✓ Instant Feedback</span>
+                    <span>✓ Final Score</span>
+                </div>
+
+                <button id="startQuiz" class="primary-button">START QUIZ ↗</button>
+            </div>
+
+            <div id="quizArea" class="quiz-area card hidden">
+                <div class="quiz-top">
+                    <span id="questionNumber">QUESTION 1 / 10</span>
+                    <span id="quizScore">Score: 0</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="quizProgress"></div>
+                </div>
+
+                <div class="question-category" id="questionCategory">PHARMACOLOGY</div>
+                <h2 id="questionText">Question appears here</h2>
+
+                <div id="options" class="options"></div>
+
+                <div id="answerFeedback" class="answer-feedback hidden"></div>
+
+                <button id="nextQuestion" class="primary-button hidden">NEXT QUESTION →</button>
+            </div>
+
+            <div id="quizResult" class="quiz-result card hidden">
+                <div class="result-icon">🏆</div>
+                <span class="eyebrow">QUIZ COMPLETED</span>
+                <h2>Your Results</h2>
+                <div class="score-circle">
+                    <strong id="finalScore">0/10</strong>
+                    <small id="scorePercent">0%</small>
+                </div>
+                <h3 id="resultMessage">Keep learning!</h3>
+                <p id="resultSummary"></p>
+                <div id="answerReview" class="answer-review"></div>
+                <button id="restartQuiz" class="primary-button">TRY ANOTHER QUIZ ↻</button>
+            </div>
+        </section>
+
+        <!-- HISTORY / MARKED / ARCHIVED -->
+
+        <section id="libraryPage" class="page hidden">
+            <div class="page-heading">
+                <span class="eyebrow">PERSONAL DRUG LIBRARY</span>
+                <h2 id="libraryTitle">Search History</h2>
+                <p id="libraryDescription">Your previously searched medicines.</p>
+            </div>
+            <div id="libraryItems" class="library-items"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- AUTHENTICATION MODAL -->
+
+<div id="authModal" class="modal hidden">
+    <div class="modal-card">
+        <button class="modal-close" data-close="authModal">×</button>
+        <div class="modal-logo">Rx</div>
+        <h2 id="authTitle">Welcome to PHARMA RX</h2>
+        <p class="modal-subtitle">Sign in to access your account.</p>
+
+        <form id="authForm">
+            <label>Email address</label>
+            <input type="email" id="authEmail" required placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters">
+
+            <button type="submit" id="authSubmit" class="primary-button">LOGIN</button>
+        </form>
+
+        <button id="toggleAuth" class="text-button">New user? Create an account</button>
+
+        <div class="auth-divider">OR CONTINUE WITH</div>
+
+        <button id="facebookLogin" class="facebook-button">
+            f &nbsp; Continue with Facebook
+        </button>
+
+        <p id="authMessage" class="auth-message"></p>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+
+<div id="settingsModal" class="modal hidden">
+    <div class="modal-card settings-card">
+        <button class="modal-close" data-close="settingsModal">×</button>
+        <h2>⚙ Settings</h2>
+        <p class="modal-subtitle">Customize your application.</p>
+
+        <div class="setting-row">
+            <div>
+                <strong>Appearance</strong>
+                <p>Choose your preferred theme.</p>
+            </div>
+            <select id="themeSelect">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+            </select>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Save Search History</strong>
+                <p>Keep a record of searched medicines.</p>
+            </div>
+            <input type="checkbox" id="historyToggle" checked>
+        </div>
+
+        <div class="setting-row">
+            <div>
+                <strong>Quiz Questions</strong>
+                <p>Number of questions per quiz.</p>
+            </div>
+            <select id="quizCount">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+            </select>
+        </div>
+
+        <button id="saveSettings" class="primary-button">SAVE SETTINGS</button>
+    </div>
+</div>
+
+<!-- PROFILE MODAL -->
+
+<div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+        <button class="modal-close" data-close="profileModal">×</button>
+        <div class="modal-logo">👤</div>
+        <h2>My Profile</h2>
+        <p id="profileEmail" class="profile-email">Guest account</p>
+        <p class="modal-subtitle">PHARMA RX user account</p>
+        <button id="profileLogin" class="primary-button">LOGIN / SIGN UP</button>
+        <button id="profileLogout" class="secondary-button">LOG OUT</button>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
